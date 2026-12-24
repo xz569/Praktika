@@ -1,0 +1,148 @@
+:root {
+  --bg: #f2f4f8;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --success: #16a34a;
+  --error: #dc2626;
+  --border: #d4d9e2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "PT Sans", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+
+.page {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.form-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px 28px;
+}
+
+.form-card h1 {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.form-subtitle {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+form { display: flex; flex-direction: column; gap: 18px; }
+
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+
+.form-field label { font-size: 15px; font-weight: 700; }
+
+.form-field input[type="text"],
+.form-field input[type="email"],
+.form-field input[type="tel"],
+.form-field input[type="password"] {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-field input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-field input.input--error {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.form-field input.input--success {
+  border-color: var(--success);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+.error-message {
+  display: none;
+  font-size: 13px;
+  color: var(--error);
+}
+
+.error-message--hint {
+  color: var(--muted);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.checkbox-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--primary); }
+
+.checkbox-row label { font-weight: 400; font-size: 15px; }
+
+.form-field--checkbox .error-message { display: block; margin-left: 26px; }
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn:hover:not(:disabled) { background: var(--primary-dark); }
+
+.btn:active:not(:disabled) { transform: translateY(1px); }
+
+.btn:disabled {
+  background: #c3cad6;
+  color: #f4f6fa;
+  cursor: not-allowed;
+}
+
+/* Сводная карточка пользователя */
+.user-card {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-top: 24px;
+}
+
+.user-card[hidden] { display: none; }
+
+.user-card__title {
+  font-size: 19px;
+  color: var(--success);
+  margin-bottom: 12px;
+}
+
+.user-card__list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+.user-card__row { display: flex; gap: 8px; font-size: 15px; }
+
+.user-card__label { color: var(--muted); min-width: 90px; }
+
+.user-card__value { font-weight: 700; }

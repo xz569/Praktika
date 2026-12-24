@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Регистрация покупателя — CloudStore</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <section class="form-card" aria-labelledby="formTitle">
+    <h1 id="formTitle">Регистрация покупателя</h1>
+    <p class="form-subtitle">Личный кабинет магазина «CloudStore»</p>
+
+    <form id="registrationForm" novalidate>
+      <div class="form-field">
+        <label for="firstName">Имя</label>
+        <input type="text" id="firstName" name="firstName" placeholder="Иван" autocomplete="given-name">
+        <span class="error-message"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="lastName">Фамилия</label>
+        <input type="text" id="lastName" name="lastName" placeholder="Иванов" autocomplete="family-name">
+        <span class="error-message"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email">
+        <span class="error-message"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="phone">Телефон</label>
+        <input type="tel" id="phone" name="phone" placeholder="+79991234567" autocomplete="tel">
+        <span class="error-message"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" placeholder="Минимум 8 символов" autocomplete="new-password">
+        <span class="error-message"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="confirmPassword">Подтверждение пароля</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Повторите пароль" autocomplete="new-password">
+        <span class="error-message"></span>
+      </div>
+
+      <div class="form-field form-field--checkbox">
+        <div class="checkbox-row">
+          <input type="checkbox" id="agree" name="agree">
+          <label for="agree">Согласен с условиями использования</label>
+        </div>
+        <span class="error-message" id="agree-error"></span>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn" disabled>Зарегистрироваться</button>
+    </form>
+  </section>
+
+  <section class="user-card" id="userCard" hidden>
+    <h2 class="user-card__title"></h2>
+    <ul class="user-card__list"></ul>
+  </section>
+</main>
+<script src="script.js" defer></script>
+</body>
+</html>
