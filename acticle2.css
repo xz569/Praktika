@@ -1,0 +1,245 @@
+/* Переменные для легкого управления цветами */
+:root {
+    --accent-color: #6a4c93; /* Фиолетовый акцентный цвет (отличный от синего) */
+    --valid-color: #2e7d32;  /* Зеленый для валидных полей */
+    --invalid-color: #c62828; /* Красный для невалидных */
+    --bg-field: #f9fafb;     /* Светлый фон полей */
+    --text-placeholder: #9ca3af;
+    --border-radius: 8px;
+    --font-family: 'Nunito', sans-serif;
+}
+
+/* Базовые настройки страницы */
+body {
+    background-color: #f3f4f6;
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    max-width: 650px;
+    width: 100%;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* 1. Заголовки */
+h1 {
+    color: var(--accent-color);
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+p {
+    text-align: center;
+    color: #6b7280;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+/* 2. Форма и Fieldset */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+fieldset {
+    border: 2px solid var(--accent-color);
+    border-radius: var(--border-radius);
+    padding: 25px 20px 10px;
+    margin: 0;
+}
+
+legend {
+    font-weight: 600;
+    font-size: 1.1em;
+    padding: 0 15px;
+    color: var(--accent-color);
+}
+
+/* 3. Группы полей */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.radio-group,
+.checkbox-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px 30px;
+    align-items: center;
+}
+
+.radio-group span,
+.checkbox-group span {
+    flex: 0 0 100%;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* 4. Лейблы */
+label {
+    font-weight: 600;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+/* 5. Текстовые поля, select, textarea (единый стиль) */
+input:not([type="radio"]):not([type="checkbox"]):not([type="range"]),
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: var(--border-radius);
+    font-family: var(--font-family);
+    font-size: 16px;
+    background-color: var(--bg-field);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+/* 6. Состояние :focus */
+input:focus:not(:placeholder-shown),
+select:focus,
+textarea:focus:not(:placeholder-shown) {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(106, 76, 147, 0.2);
+}
+
+/* 7. Стилизация плейсхолдера */
+::placeholder {
+    color: var(--text-placeholder);
+    font-size: 0.9em;
+}
+
+/* 8. Визуальная валидация */
+input:valid:not(:placeholder-shown),
+textarea:valid:not(:placeholder-shown),
+select:valid {
+    border-color: var(--valid-color);
+}
+
+input:invalid:not(:placeholder-shown):not(:focus),
+textarea:invalid:not(:placeholder-shown):not(:focus),
+select:invalid:not(:focus) {
+    border-color: var(--invalid-color);
+}
+
+/* 9. Кастомизация select (убираем стандартную стрелку) */
+select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 9 6 6 3'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+    cursor: pointer;
+}
+
+/* 10. Кнопки */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-family: var(--font-family);
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+button[type="submit"] {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    flex: 1;
+}
+
+button[type="submit"]:hover {
+    background-color: #5a3d7f;
+}
+
+button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+button[type="reset"] {
+    background-color: #e5e7eb;
+    color: #374151;
+    flex: 1;
+}
+
+button[type="reset"]:hover {
+    background-color: #d1d5db;
+}
+
+button[type="reset"]:active {
+    transform: scale(0.98);
+}
+
+/* 11. Подписи (уже заданы выше через label) */
+
+/* 12. Range input */
+input[type="range"] {
+    width: 100%;
+    height: 8px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #e5e7eb;
+    border-radius: 4px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    cursor: pointer;
+    margin-top: -6px;
+    box-shadow: 0 0 0 2px rgba(106, 76, 147, 0.3);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    cursor: pointer;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--accent-color);
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+    }
+    .radio-group,
+    .checkbox-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .radio-group span,
+    .checkbox-group span {
+        margin-bottom: 5px;
+    }
+}
